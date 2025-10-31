@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p>By {{ post.author.username }} | {{ post.created_at.strftime('%Y-%m-%d') }}</p>
+{% if post.cover_image %}
+  <img src="{{ url_for('posts.uploads', filename=post.cover_image) }}" width="400">
+{% endif %}
+<div>{{ content_html|safe }}</div>
+
+<h3>Comments</h3>
+{% for c in comments %}
+  <div>
+    <strong>{{ c.user.username }}</strong> said: {{ c.text }}
+  </div>
+{% endfor %}
+{% endblock %}

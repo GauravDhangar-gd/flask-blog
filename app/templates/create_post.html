@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Create Post{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4">
+          <h2 class="mb-4 text-primary text-center">Create a New Blog Post</h2>
+          <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+              {{ form.title.label(class="form-label fw-bold") }}
+              {{ form.title(class="form-control", placeholder="Enter title") }}
+            </div>
+
+            <div class="mb-3">
+              {{ form.body.label(class="form-label fw-bold") }}
+              {{ form.body(class="form-control", rows="6", placeholder="Write your content here...") }}
+            </div>
+
+            <div class="d-grid gap-2">
+              {{ form.submit(class="btn btn-success btn-lg") }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
