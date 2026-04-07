@@ -24,6 +24,6 @@ class LoginForm(FlaskForm):
 # Post Creation Form
 # --------------------------
 class PostForm(FlaskForm):
-    title = StringField('Title', validators=[DataRequired(), Length(max=100)])
-    body = TextAreaField('Content', validators=[DataRequired()])
+    title = StringField('Title', validators=[DataRequired(), Length(min=3, max=100)])
+    content = TextAreaField('Content', validators=[DataRequired(), Length(min=10)])
     submit = SubmitField('Post')
